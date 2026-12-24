@@ -97,3 +97,7 @@ denoiser = load_denoiser("models/01_diffusion_channel_flow/diffusion_denoiser.ke
 - Stage 2, cost: 10-step DDIM takes 0.014 s per sample against 0.255 s for 200-step DDPM, 18 times faster. Its mean-profile error is slightly worse (0.215 against 0.193); the 10-, 20- and 50-step versions are within 0.001 of each other.
 - Stage 3, the cosine schedule at 40 epochs: the mean-profile error falls from 0.19 to 0.068 (range 0.043–0.084 over three model seeds), beyond the seed range, and the generated mean profile now follows the real one from the walls to the centre. It does not close the gap to a real ensemble (0.0007), and the RMS profile is too high everywhere (0.052 against 0.030 for the base model). Two-point correlation and the density of u improve beyond the range; the spectra do not; ten-step DDIM loses the mean-profile gain (0.23).
 - Stage 3, calibrated copying: a new real field lies 0.109 (range 0.090–0.124) from the training set once planes of its own snapshot are excluded, four times Stage 2's 0.026. The cosine model's samples sit at 0.169 and the base model's at 0.229: not copies, still farther from the training set than a new real field, and the cosine model's samples are closer and more diverse (450 distinct nearest training fields in 768 samples, against 13 in Stage 2).
+
+## Licence
+
+The code I wrote in this repository is under the MIT License; see `LICENSE`. The licence covers the code only, not the simulation data the notebooks read.
